@@ -1,0 +1,60 @@
+@model 作业6.Models.AnalyticsViewModel
+
+@{
+    ViewData["Title"] = "Деректерді талдау";
+}
+
+<div class="breadcrumb-card">
+    <span class="breadcrumb-home">Басты бет</span><span class="breadcrumb-separator">›</span><span>Деректерді талдау</span>
+</div>
+
+<section class="content-card analytics-page">
+    <div class="page-heading analytics-heading">
+        <h1>Деректерді талдау</h1>
+        <span>Студенттер туралы жалпы мәлімет</span>
+    </div>
+
+    <div class="stat-grid">
+        <div class="stat-card blue-stat"><span class="stat-icon">♟</span><div><small>Студенттер саны</small><strong>@Model.TotalStudents</strong></div></div>
+        <div class="stat-card green-stat"><span class="stat-icon">▦</span><div><small>Мамандықтар саны</small><strong>@Model.SpecialtyCount</strong></div></div>
+        <div class="stat-card orange-stat"><span class="stat-icon">◉</span><div><small>Аватары бар</small><strong>@Model.StudentsWithAvatar</strong></div></div>
+        <div class="stat-card purple-stat"><span class="stat-icon">○</span><div><small>Аватары жоқ</small><strong>@Model.StudentsWithoutAvatar</strong></div></div>
+    </div>
+
+    <div class="analytics-columns">
+        <div class="analytics-panel">
+            <h2>Мамандықтар бойынша бөліну</h2>
+            @if (Model.SpecialtyCounts.Count == 0)
+            {
+                <p class="muted-text">Студенттер туралы дерек жоқ.</p>
+            }
+            else
+            {
+                @foreach (var item in Model.SpecialtyCounts)
+                {
+                    var percent = Model.TotalStudents == 0 ? 0 : item.Count * 100 / Model.TotalStudents;
+                    <div class="distribution-row">
+                        <div class="distribution-label"><span>@item.Specialty</span><strong>@item.Count студент</strong></div>
+                        <div class="distribution-track"><span style="width:@(Math.Max(percent, 3))%"></span></div>
+                    </div>
+                }
+            }
+        </div>
+        <div class="analytics-panel">
+            <h2>Соңғы қосылған студенттер</h2>
+            @if (Model.RecentStudents.Count == 0)
+            {
+                <p class="muted-text">Студенттер туралы дерек жоқ.</p>
+            }
+            else
+            {
+                <div class="recent-list">
+                @foreach (var student in Model.RecentStudents)
+                {
+                    <div class="recent-item"><span class="avatar-placeholder mini-avatar">@(student.FirstName[..1].ToUpperInvariant())</span><span>@student.FirstName @student.LastName</span><small>@student.Specialty</small></div>
+                }
+                </div>
+            }
+        </div>
+    </div>
+</section>

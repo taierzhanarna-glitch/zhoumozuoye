@@ -1,0 +1,96 @@
+@model 作业6.Models.StudentIndexViewModel
+
+@{
+    ViewData["Title"] = "Студенттер тізімі";
+}
+
+<div class="breadcrumb-card">
+    <span class="breadcrumb-home">Басты бет</span>
+    <span class="breadcrumb-separator">›</span>
+    <span>Студенттер</span>
+    <span class="breadcrumb-separator">›</span>
+    <span>Студенттер тізімі</span>
+</div>
+
+<section class="content-card student-card">
+    <div class="student-toolbar">
+        <div class="page-heading">
+            <h1>Студенттер тізімі</h1>
+            <span class="result-count">Барлығы: @Model.TotalCount</span>
+        </div>
+        <a asp-action="Create" class="primary-button">＋ Студент қосу</a>
+    </div>
+
+    <form asp-action="Index" method="get" class="search-toolbar">
+        <label for="searchString">Аты-жөні</label>
+        <input id="searchString" name="searchString" value="@Model.SearchString" class="search-input" placeholder="Аты, тегі немесе мамандығы бойынша іздеу" />
+        <button type="submit" class="search-button">Іздеу</button>
+        <a asp-action="Index" class="reset-button">Тазалау</a>
+    </form>
+
+    <div class="table-wrapper">
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>Аватар</th>
+                    <th>Аты</th>
+                    <th>Тегі</th>
+                    <th>Мамандығы</th>
+                    <th>Күйі</th>
+                    <th>Әрекет</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (Model.Students.Count == 0)
+            {
+                <tr>
+                    <td colspan="6" class="empty-cell">Сәйкес студент табылмады</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var student in Model.Students)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(student.ProfileImagePath))
+                            {
+                                <img src="@student.ProfileImagePath" alt="@student.FirstName @student.LastName аватары" class="student-avatar" />
+                            }
+                            else
+                            {
+                                <span class="student-avatar avatar-placeholder">@(student.FirstName[..1].ToUpperInvariant())</span>
+                            }
+                        </td>
+                        <td>@student.FirstName</td>
+                        <td>@student.LastName</td>
+                        <td>@student.Specialty</td>
+                        <td><span class="status-badge">Белсенді</span></td>
+                        <td><a asp-action="Details" asp-route-id="@student.Id" class="table-link">Профильді көру</a></td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination-bar">
+        <span class="pagination-total">Барлығы: @Model.TotalCount</span>
+        <nav aria-label="Студенттер беттері">
+            <ul class="pagination-list">
+                <li class="@(Model.HasPreviousPage ? "" : "disabled")">
+                    <a asp-action="Index" asp-route-searchString="@Model.SearchString" asp-route-pageNumber="@(Model.PageNumber - 1)">‹</a>
+                </li>
+                @for (var page = 1; page <= Model.TotalPages; page++)
+                {
+                    <li class="@(page == Model.PageNumber ? "active" : "")">
+                        <a asp-action="Index" asp-route-searchString="@Model.SearchString" asp-route-pageNumber="@(page)">@(page)</a>
+                    </li>
+                }
+                <li class="@(Model.HasNextPage ? "" : "disabled")">
+                    <a asp-action="Index" asp-route-searchString="@Model.SearchString" asp-route-pageNumber="@(Model.PageNumber + 1)">›</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</section>

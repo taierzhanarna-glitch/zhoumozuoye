@@ -1,0 +1,31 @@
+@model 作业6.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Пайдаланушы орталығы";
+}
+
+<div class="breadcrumb-card"><span class="breadcrumb-home">Басты бет</span><span class="breadcrumb-separator">›</span><span>Пайдаланушы орталығы</span></div>
+<section class="content-card form-card">
+    <div class="page-heading"><h1>Пайдаланушы орталығы</h1><span>Әкімшінің жеке деректерін басқару</span></div>
+    @if (TempData["SuccessMessage"] is string message)
+    {
+        <div class="success-message">@message</div>
+    }
+    <form asp-action="Profile" method="post" class="student-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <div class="form-field">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" readonly class="readonly-input" />
+        </div>
+        <div class="form-field">
+            <label asp-for="DisplayName"></label>
+            <input asp-for="DisplayName" placeholder="Көрсетілетін атты енгізіңіз" />
+            <span asp-validation-for="DisplayName" class="field-error"></span>
+        </div>
+        <div class="form-actions"><button type="submit" class="primary-button">Деректерді сақтау</button><a asp-action="ChangePassword" class="secondary-button">Құпиясөзді өзгерту</a></div>
+    </form>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

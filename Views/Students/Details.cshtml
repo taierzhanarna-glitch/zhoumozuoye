@@ -1,0 +1,34 @@
+@model 作业6.Models.Student
+
+@{
+    ViewData["Title"] = "Студент профилі";
+}
+
+<div class="breadcrumb-card">
+    <span class="breadcrumb-home">Басты бет</span><span class="breadcrumb-separator">›</span><span>Студенттер</span><span class="breadcrumb-separator">›</span><span>Студент профилі</span>
+</div>
+
+<section class="content-card profile-card">
+    <div class="page-heading"><h1>Студент профилі</h1><span>Студент туралы толық ақпарат</span></div>
+    <div class="student-profile">
+        <div class="profile-avatar-area">
+            @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+            {
+                <img src="@Model.ProfileImagePath" alt="@Model.FirstName @Model.LastName аватары" class="profile-avatar" />
+                <span class="upload-success">Аватар сәтті жүктелді</span>
+            }
+            else
+            {
+                <span class="profile-avatar avatar-placeholder">@(Model.FirstName[..1].ToUpperInvariant())</span>
+                <span class="muted-text">Аватар жүктелмеген</span>
+            }
+        </div>
+        <dl class="profile-details">
+            <div><dt>Аты</dt><dd>@Model.FirstName</dd></div>
+            <div><dt>Тегі</dt><dd>@Model.LastName</dd></div>
+            <div><dt>Мамандығы</dt><dd>@Model.Specialty</dd></div>
+            <div><dt>Күйі</dt><dd><span class="status-badge">Белсенді</span></dd></div>
+        </dl>
+    </div>
+    <div class="form-actions"><a asp-action="Index" class="secondary-button">Студенттер тізіміне оралу</a><a asp-action="Create" class="primary-button">Студент қосу</a></div>
+</section>

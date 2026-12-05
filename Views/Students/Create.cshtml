@@ -1,0 +1,50 @@
+@model 作业6.Models.Student
+
+@{
+    ViewData["Title"] = "Студент қосу";
+}
+
+<div class="breadcrumb-card">
+    <span class="breadcrumb-home">Басты бет</span><span class="breadcrumb-separator">›</span><span>Студенттер</span><span class="breadcrumb-separator">›</span><span>Студент қосу</span>
+</div>
+
+<section class="content-card form-card">
+    <div class="page-heading">
+        <h1>Студент қосу</h1>
+        <span>Студенттің негізгі ақпаратын енгізіп, аватарын жүктеңіз</span>
+    </div>
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="student-form">
+        <div asp-validation-summary="All" class="validation-summary"></div>
+        <div class="form-grid">
+            <div class="form-field">
+                <label asp-for="FirstName"></label>
+                <input asp-for="FirstName" placeholder="Атын енгізіңіз" />
+                <span asp-validation-for="FirstName" class="field-error"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="LastName"></label>
+                <input asp-for="LastName" placeholder="Тегін енгізіңіз" />
+                <span asp-validation-for="LastName" class="field-error"></span>
+            </div>
+            <div class="form-field form-field-wide">
+                <label asp-for="Specialty"></label>
+                <input asp-for="Specialty" placeholder="Мамандығын енгізіңіз" />
+                <span asp-validation-for="Specialty" class="field-error"></span>
+            </div>
+            <div class="form-field form-field-wide">
+                <label for="profileImage">Аватар</label>
+                <input id="profileImage" name="profileImage" type="file" accept="image/jpeg,image/png" />
+                <small>Тек JPG, JPEG және PNG файлдары, ең үлкен өлшемі — 2 МБ.</small>
+                <span class="field-error field-validation-valid" data-valmsg-for="profileImage" data-valmsg-replace="true"></span>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="primary-button">Сақтау</button>
+            <a asp-action="Index" class="secondary-button">Бас тарту</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

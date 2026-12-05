@@ -1,0 +1,62 @@
+﻿@{
+    var currentLanguage = Context.Request.Cookies["site-language"] ?? "kk";
+    var currentUrl = $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+}
+<!DOCTYPE html>
+<html lang="@(currentLanguage == "zh" ? "zh-CN" : "kk")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Әмбебап басқару жүйесі</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/作业6.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="admin-topbar">
+        <a class="admin-brand" asp-controller="Students" asp-action="Index">Әмбебап басқару жүйесі</a>
+        <div class="admin-account-bar">
+            <div class="language-switcher" aria-label="Language selector">
+                <a class="@(currentLanguage == "zh" ? "selected" : "")" asp-controller="Language" asp-action="Set" asp-route-culture="zh" asp-route-returnUrl="@currentUrl">中文</a>
+                <a class="@(currentLanguage == "kk" ? "selected" : "")" asp-controller="Language" asp-action="Set" asp-route-culture="kk" asp-route-returnUrl="@currentUrl">Қазақша</a>
+            </div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Account" asp-action="Profile" class="admin-user">@(User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? User.Identity.Name)</a>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="logout-button">Шығу</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="admin-user">Кіру</a>
+            }
+        </div>
+    </header>
+    <aside class="admin-sidebar">
+        <nav class="admin-menu" aria-label="Негізгі мәзір">
+            <a class="admin-menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Students" ? "active" : "")" asp-controller="Students" asp-action="Index">
+                <span class="menu-icon">♟</span><span>Студенттер</span><span class="menu-arrow">⌄</span>
+            </a>
+            <a class="admin-menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Analytics" ? "active" : "")" asp-controller="Analytics" asp-action="Index">
+                <span class="menu-icon">▥</span><span>Деректерді талдау</span><span class="menu-arrow">⌄</span>
+            </a>
+            <a class="admin-menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Account" ? "active" : "")" asp-controller="Account" asp-action="Profile">
+                <span class="menu-icon">♙</span><span>Пайдаланушы орталығы</span><span class="menu-arrow">⌄</span>
+            </a>
+        </nav>
+    </aside>
+    <div class="admin-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+        <footer class="admin-footer">Әмбебап басқару жүйесі · Студенттерді басқару</footer>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,39 @@
+@model 作业6.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Әкімші ретінде кіру";
+}
+
+<section class="auth-card">
+    <div class="auth-logo">Әмбебап басқару жүйесі</div>
+    <h1>Әкімші ретінде кіру</h1>
+    <p class="auth-subtitle">Студенттерді басқару және деректерді талдау үшін кіріңіз</p>
+    @if (TempData["SuccessMessage"] is string message)
+    {
+        <div class="success-message">@message</div>
+    }
+    <form asp-action="Login" method="post" class="student-form">
+        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <div class="form-field">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" placeholder="Пайдаланушы атын енгізіңіз" autocomplete="username" />
+            <span asp-validation-for="Username" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" placeholder="Құпиясөзді енгізіңіз" autocomplete="current-password" />
+            <span asp-validation-for="Password" class="field-error"></span>
+        </div>
+        <button type="submit" class="primary-button auth-button">Кіру</button>
+    </form>
+    <div class="auth-links">
+        <span>Әкімші тіркелгіңіз жоқ па?</span>
+        <a asp-action="Register">Тіркелу</a>
+    </div>
+    <div class="default-account">Әдепкі тіркелгі: admin　Құпиясөз: Admin@123456</div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

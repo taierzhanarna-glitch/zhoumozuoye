@@ -1,0 +1,40 @@
+@model 作业6.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Әкімші тіркелгісін жасау";
+}
+
+<section class="auth-card">
+    <div class="auth-logo">Әмбебап басқару жүйесі</div>
+    <h1>Әкімші тіркелгісін жасау</h1>
+    <p class="auth-subtitle">Тіркелгеннен кейін басқару жүйесін пайдалана аласыз</p>
+    <form asp-action="Register" method="post" class="student-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <div class="form-field">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" placeholder="3–50 таңба енгізіңіз" autocomplete="username" />
+            <span asp-validation-for="Username" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="DisplayName"></label>
+            <input asp-for="DisplayName" placeholder="Көрсетілетін атты енгізіңіз" />
+            <span asp-validation-for="DisplayName" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" placeholder="Кемінде 8 таңба" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" placeholder="Құпиясөзді қайта енгізіңіз" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+        </div>
+        <button type="submit" class="primary-button auth-button">Тіркелгі жасау</button>
+    </form>
+    <div class="auth-links"><span>Тіркелгіңіз бар ма?</span><a asp-action="Login">Кіру бетіне оралу</a></div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
